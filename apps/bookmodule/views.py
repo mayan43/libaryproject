@@ -8,6 +8,10 @@ from django.db.models import Count
 from django.db.models import Sum, Avg, Min, Max, Count, Q, F, FloatField, ExpressionWrapper
 from .models import Book, Publisher, Author
 
+from django.shortcuts import render, redirect, get_object_or_404
+from .models import Book
+from .forms import BookForm
+
 
 """ def index(request): 
     name = request.GET.get("name") or "world!" 
@@ -207,3 +211,100 @@ def lab9_task6(request):
         )
     )
     return render(request, 'bookmodule/lab9_task6.html', {'publishers': publishers})
+
+# Part 1 - Task 1: عرض الكتب مع روابط الإضافة والتعديل والحذف
+def lab10_p1_listbooks(request):
+    books = Book.objects.all()
+    return render(request, 'bookmodule/lab10_p1_listbooks.html', {'books': books})
+
+
+# Part 1 - Task 2: إضافة كتاب جديد
+def lab10_p1_addbook(request):
+    if request.method == 'POST':
+        title = request.POST.get('title', '').strip()
+        author = request.POST.get('author', '').strip() or 'Unknown'
+        price = float(request.POST.get('price', 0.0) or 0.0)
+        edition = int(request.POST.get('edition', 1) or 1)
+        quantity = int(request.POST.get('quantity', 1) or 1)
+        rating = int(request.POST.get('rating', 1) or 1)
+
+        if title:
+            Book.objects.create(
+                title=title,
+                author=author,
+                price=price,
+                edition=edition,
+                quantity=quantity,
+                rating=rating,
+            )
+            return redirect('lab10_p1_listbooks')
+
+    return render(request, 'bookmodule/lab10_p1_addbook.html')
+
+
+# Part 1 - Task 3: تعديل بيانات كتاب محدد حسب id
+def lab10_p1_editbook(request, id):
+    book = get_object_or_404(Book, id=id)
+    if request.method == 'POST':
+        book.title = request.POST.get('title', book.title).strip()
+        book.author = request.POST.get('author', book.author).strip() or 'Unknown'
+        book.price = float(request.POST.get('price', book.price) or 0.0)
+        book.edition = int(request.POST.get('edition', book.edition) or 1)
+        book.quantity = int(request.POST.get('quantity', book.quantity) or 1)
+        book.rating = int(request.POST.get('rating', book.rating) or 1)
+        book.save()
+        return redirect('lab10_p1_listbooks')
+
+    return render(request, 'bookmodule/lab10_p1_editbook.html', {'book': book})
+
+
+# Part 1 - Task 4: حذف كتاب محدد حسب id
+def lab10_p1_deletebook(request, id):
+    book = get_object_or_404(Book, id=id)
+    book.delete()
+    return redirect('lab10_p1_listbooks')
+
+# Part 2 - Task 1: عرض الكتب
+def lab10_p2_listbooks(request):
+    books = Book.objects.all()
+    return render(request, 'bookmodule/lab10_p2_listbooks.html', {'books': books})
+
+
+# Part 2 - Task 2: إضافة كتاب باستخدام BookForm
+def lab10_p2_addbook(request):
+    if request.method == 'POST':
+        form = BookForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('lab10_p2_listbooks')
+    else:
+        form = BookForm()
+
+    return render(request, 'bookmodule/lab10_p2_form.html', {
+        'form': form,
+        'page_title': 'Add Book (Part 2 - Django Form)',
+    })
+
+
+# Part 2 - Task 3: تعديل كتاب باستخدام BookForm
+def lab10_p2_editbook(request, id):
+    book = get_object_or_404(Book, id=id)
+    if request.method == 'POST':
+        form = BookForm(request.POST, instance=book)
+        if form.is_valid():
+            form.save()
+            return redirect('lab10_p2_listbooks')
+    else:
+        form = BookForm(instance=book)
+
+    return render(request, 'bookmodule/lab10_p2_form.html', {
+        'form': form,
+        'page_title': f'Edit Book: {book.title}',
+    })
+
+
+# Part 2 - Task 4: حذف كتاب
+def lab10_p2_deletebook(request, id):
+    book = get_object_or_404(Book, id=id)
+    book.delete()
+    return redirect('lab10_p2_listbooks')

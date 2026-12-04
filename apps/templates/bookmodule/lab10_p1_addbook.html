@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head><title>Add Book - Part 1</title></head>
+<body>
+    <h1>Add New Book (Part 1)</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <label>Title:</label><br>
+        <input type="text" name="title" required><br><br>
+
+        <label>Author:</label><br>
+        <input type="text" name="author" value="Unknown"><br><br>
+
+        <label>Price:</label><br>
+        <input type="number" step="0.01" name="price" value="0.0"><br><br>
+
+        <label>Edition:</label><br>
+        <input type="number" name="edition" value="1"><br><br>
+
+        <label>Quantity:</label><br>
+        <input type="number" name="quantity" value="1"><br><br>
+
+        <label>Rating (1-5):</label><br>
+        <input type="number" name="rating" min="1" max="5" value="1"><br><br>
+
+        <button type="submit">Save Book</button>
+        <a href="{% url 'lab10_p1_listbooks' %}">Cancel</a>
+    </form>
+</body>
+</html>
