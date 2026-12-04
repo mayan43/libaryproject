@@ -5,6 +5,8 @@ from django.db.models import Q
 from django.db.models import Count, Sum, Avg, Max, Min
 from .models import Book, Address, Student
 from django.db.models import Count
+from django.db.models import Sum, Avg, Min, Max, Count, Q, F, FloatField, ExpressionWrapper
+from .models import Book, Publisher, Author
 
 
 """ def index(request): 
@@ -155,3 +157,53 @@ from django.db.models import Count
 def lab8_task7(request):
     students_per_city = Address.objects.annotate(num_students=Count('student'))
     return render(request, 'bookmodule/lab8_task7.html', {'students_per_city': students_per_city})
+
+
+
+# Task 1: حساب نسبة التوفر (Transient Field)
+def lab9_task1(request):
+    total_stock = Book.objects.aggregate(total=Sum('quantity'))['total'] or 1
+    books = Book.objects.annotate(
+        availability=ExpressionWrapper(
+            (F('quantity') * 100.0) / total_stock,
+            output_field=FloatField()
+        )
+    )
+    return render(request, 'bookmodule/lab9_task1.html', {'books': books, 'total_stock': total_stock})
+
+# Task 2: عرض كل ناشر مع إجمالي كمية الكتب المتوفرة لديه
+def lab9_task2(request):
+    publishers = Publisher.objects.annotate(total_stock=Sum('book__quantity'))
+    return render(request, 'bookmodule/lab9_task2.html', {'publishers': publishers})
+
+# Task 3: أقدم كتاب لكل ناشر (أقل تاريخ نشر Min pubdate)
+def lab9_task3(request):
+    publishers = Publisher.objects.annotate(oldest_book_date=Min('book__pubdate'))
+    return render(request, 'bookmodule/lab9_task3.html', {'publishers': publishers})
+
+# Task 4: المتوسط، الأقل، والأعلى لسعر الكتب لكل ناشر
+def lab9_task4(request):
+    publishers = Publisher.objects.annotate(
+        avg_price=Avg('book__price'),
+        min_price=Min('book__price'),
+        max_price=Max('book__price')
+    )
+    return render(request, 'bookmodule/lab9_task4.html', {'publishers': publishers})
+
+# Task 5: عدد الكتب ذات التقييم العالي (مثلاً rating >= 4) لكل ناشر
+def lab9_task5(request):
+    publishers = Publisher.objects.annotate(
+        high_rated_count=Count('book', filter=Q(book__rating__gte=4)),
+        total_quantity=Sum('book__quantity', filter=Q(book__rating__gte=4))
+    )
+    return render(request, 'bookmodule/lab9_task5.html', {'publishers': publishers})
+
+# Task 6: عدد الكتب لكل ناشر بشرط: السعر > 50 والكمية >= 1 و < 5
+def lab9_task6(request):
+    publishers = Publisher.objects.annotate(
+        filtered_books_count=Count(
+            'book',
+            filter=Q(book__price__gt=50, book__quantity__gte=1, book__quantity__lt=5)
+        )
+    )
+    return render(request, 'bookmodule/lab9_task6.html', {'publishers': publishers})

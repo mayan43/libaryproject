@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head><title>Lab 9 - Task 6</title></head>
+<body>
+    <h1>Filtered Books Count per Publisher (Price > 50 & 1 <= Qty < 5)</h1>
+    <table border="1">
+        <tr><th>Publisher</th><th>Matching Books Count</th></tr>
+        {% for pub in publishers %}
+        <tr>
+            <td>{{ pub.name }}</td>
+            <td>{{ pub.filtered_books_count }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

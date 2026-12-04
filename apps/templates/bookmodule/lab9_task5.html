@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head><title>Lab 9 - Task 5</title></head>
+<body>
+    <h1>Publishers with Highly Rated Books (Rating >= 4)</h1>
+    <table border="1">
+        <tr><th>Publisher</th><th>High Rated Books Count</th><th>Total Quantity</th></tr>
+        {% for pub in publishers %}
+        <tr>
+            <td>{{ pub.name }}</td>
+            <td>{{ pub.high_rated_count }}</td>
+            <td>{{ pub.total_quantity|default:0 }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
