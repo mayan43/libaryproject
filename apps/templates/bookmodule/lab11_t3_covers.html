@@ -2,6 +2,7 @@
 <html>
 <head><title>Lab 11 - Task 3 (Image Upload)</title></head>
 <body>
+    {% include 'bookmodule/auth_nav.html' %}
     <h1>Book Covers (Image Handling)</h1>
     <form method="POST" enctype="multipart/form-data">
         {% csrf_token %}

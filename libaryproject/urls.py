@@ -26,3 +26,39 @@ urlpatterns = [
 ] 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+from apps.bookmodule import views as book_views
+from django.conf import settings
+from django.conf.urls.static import static
+from django.contrib import admin
+from django.urls import include, path
+
+from apps.bookmodule import views as book_views
+from django.conf import settings
+from django.conf.urls.static import static
+from django.contrib import admin
+from django.urls import include, path
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('books/', include('apps.bookmodule.urls')),
+    path('users/register', book_views.register_user, name='register_user'),
+    path('users/login', book_views.login_user, name='login_user'),
+    path('users/logout', book_views.logout_user, name='logout_user'),
+]
+
+if settings.DEBUG:
+  urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)    
+
+
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('books/', include('apps.bookmodule.urls')),
+    path('users/register', book_views.register_user, name='register_user'),
+    path('users/login', book_views.login_user, name='login_user'),
+    path('users/logout', book_views.logout_user, name='logout_user'),
+]
+
+if settings.DEBUG:
+  urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)  

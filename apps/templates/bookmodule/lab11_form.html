@@ -2,6 +2,7 @@
 <html>
 <head><title>{{ page_title }}</title></head>
 <body>
+    {% include 'bookmodule/auth_nav.html' %}
     <h1>{{ page_title }}</h1>
     <form method="POST">
         {% csrf_token %}

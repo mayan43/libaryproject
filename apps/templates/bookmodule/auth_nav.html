@@ -1,0 +1,16 @@
+{% if request.user.is_authenticated %}
+    <div style="margin-bottom: 12px;">
+        <span>Logged in as: <strong>{{ request.user.username }}</strong></span> |
+        <a href="{% url 'logout_user' %}">Logout</a>
+    </div>
+{% endif %}
+
+{% if messages %}
+    <ul style="list-style: none; padding: 0;">
+        {% for message in messages %}
+            <li style="padding: 8px 12px; margin-bottom: 8px; border: 1px solid #999;">
+                {{ message }}
+            </li>
+        {% endfor %}
+    </ul>
+{% endif %}
