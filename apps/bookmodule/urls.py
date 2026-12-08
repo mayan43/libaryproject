@@ -39,4 +39,18 @@ urlpatterns = [
     path('lab9_part2/addbook', views.lab10_p2_addbook, name='lab10_p2_addbook'),
     path('lab9_part2/editbook/<int:id>', views.lab10_p2_editbook, name='lab10_p2_editbook'),
     path('lab9_part2/deletebook/<int:id>', views.lab10_p2_deletebook, name='lab10_p2_deletebook'),
+       # Lab 11 - Task 1
+    path('lab11/t1/list', views.lab11_t1_list, name='lab11_t1_list'),
+    path('lab11/t1/add', views.lab11_t1_add, name='lab11_t1_add'),
+    path('lab11/t1/edit/<int:id>', views.lab11_t1_edit, name='lab11_t1_edit'),
+    path('lab11/t1/delete/<int:id>', views.lab11_t1_delete, name='lab11_t1_delete'),
+
+# Lab 11 - Task 2
+    path('lab11/t2/list', views.lab11_t2_list, name='lab11_t2_list'),
+    path('lab11/t2/add', views.lab11_t2_add, name='lab11_t2_add'),
+    path('lab11/t2/edit/<int:id>', views.lab11_t2_edit, name='lab11_t2_edit'),
+    path('lab11/t2/delete/<int:id>', views.lab11_t2_delete, name='lab11_t2_delete'),
+
+# Lab 11 - Task 3
+    path('lab11/t3/covers', views.lab11_t3_covers, name='lab11_t3_covers'),
 ]

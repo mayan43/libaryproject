@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head><title>Lab 11 - Task 3 (Image Upload)</title></head>
+<body>
+    <h1>Book Covers (Image Handling)</h1>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Upload</button>
+    </form>
+    <hr>
+    <h2>Uploaded Covers</h2>
+    {% for item in covers %}
+        <div style="margin-bottom: 16px;">
+            <p><strong>{{ item.title }}</strong></p>
+            {% if item.cover_image %}
+                <img src="{{ item.cover_image.url }}" alt="{{ item.title }}" width="180">
+            {% endif %}
+        </div>
+    {% empty %}
+        <p>No images uploaded yet.</p>
+    {% endfor %}
+</body>
+</html>

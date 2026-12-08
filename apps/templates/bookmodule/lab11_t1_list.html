@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head><title>Lab 11 - Task 1</title></head>
+<body>
+    <h1>Students (One Address per Student)</h1>
+    <p><a href="{% url 'lab11_t1_add' %}">+ Add Student</a></p>
+    <table border="1" cellpadding="6">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Address</th>
+            <th>Actions</th>
+        </tr>
+        {% for s in students %}
+        <tr>
+            <td>{{ s.id }}</td>
+            <td>{{ s.name }}</td>
+            <td>{{ s.age }}</td>
+            <td>{{ s.address.city }}</td>
+            <td>
+                <a href="{% url 'lab11_t1_edit' s.id %}">Edit</a> |
+                <a href="{% url 'lab11_t1_delete' s.id %}" onclick="return confirm('Delete student?');">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

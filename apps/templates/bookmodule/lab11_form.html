@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><title>{{ page_title }}</title></head>
+<body>
+    <h1>{{ page_title }}</h1>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save</button>
+        <a href="{% url cancel_url %}">Cancel</a>
+    </form>
+</body>
+</html>

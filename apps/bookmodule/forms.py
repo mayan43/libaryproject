@@ -32,3 +32,33 @@ class BookForm(forms.ModelForm):
         if rating is not None and not (1 <= rating <= 5):
             raise forms.ValidationError('Rating must be between 1 and 5.')
         return rating
+
+from .models import Student, Address, Student2, Address2, BookCover
+
+
+class StudentForm(forms.ModelForm):
+    class Meta:
+        model = Student
+        fields = ['name', 'age', 'address']
+        widgets = {
+            'name': forms.TextInput(attrs={'placeholder': 'Student name'}),
+            'age': forms.NumberInput(attrs={'min': 1}),
+            'address': forms.Select(),
+        }
+
+
+class Student2Form(forms.ModelForm):
+    class Meta:
+        model = Student2
+        fields = ['name', 'age', 'addresses']
+        widgets = {
+            'name': forms.TextInput(attrs={'placeholder': 'Student name'}),
+            'age': forms.NumberInput(attrs={'min': 1}),
+            'addresses': forms.CheckboxSelectMultiple(),
+        }
+
+
+class BookCoverForm(forms.ModelForm):
+    class Meta:
+        model = BookCover
+        fields = ['title', 'cover_image']    

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head><title>Lab 11 - Task 2</title></head>
+<body>
+    <h1>Students (Many-to-Many Addresses)</h1>
+    <p><a href="{% url 'lab11_t2_add' %}">+ Add Student</a></p>
+    <table border="1" cellpadding="6">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Addresses</th>
+            <th>Actions</th>
+        </tr>
+        {% for s in students %}
+        <tr>
+            <td>{{ s.id }}</td>
+            <td>{{ s.name }}</td>
+            <td>{{ s.age }}</td>
+            <td>
+                {% for addr in s.addresses.all %}
+                    {{ addr.city }}{% if not forloop.last %}, {% endif %}
+                {% empty %}
+                    No addresses
+                {% endfor %}
+            </td>
+            <td>
+                <a href="{% url 'lab11_t2_edit' s.id %}">Edit</a> |
+                <a href="{% url 'lab11_t2_delete' s.id %}" onclick="return confirm('Delete student?');">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

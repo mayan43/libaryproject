@@ -48,3 +48,27 @@ class Book(models.Model):
 
     def __str__(self):
         return self.title
+
+class Address2(models.Model):
+    city = models.CharField(max_length=100)
+
+    def __str__(self):
+        return self.city
+
+
+class Student2(models.Model):
+    name = models.CharField(max_length=100)
+    age = models.IntegerField()
+    addresses = models.ManyToManyField(Address2, related_name='students')
+
+    def __str__(self):
+        return self.name
+
+
+class BookCover(models.Model):
+    title = models.CharField(max_length=150)
+    cover_image = models.ImageField(upload_to='book_covers/')
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.title    

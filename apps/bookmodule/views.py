@@ -12,6 +12,10 @@ from django.shortcuts import render, redirect, get_object_or_404
 from .models import Book
 from .forms import BookForm
 
+from .models import Student, Address, Student2, Address2, BookCover
+from .forms import StudentForm, Student2Form, BookCoverForm
+
+
 
 """ def index(request): 
     name = request.GET.get("name") or "world!" 
@@ -308,3 +312,107 @@ def lab10_p2_deletebook(request, id):
     book = get_object_or_404(Book, id=id)
     book.delete()
     return redirect('lab10_p2_listbooks')
+
+
+
+# ================= Task 1: Student + Single Address (ForeignKey) =================
+def lab11_t1_list(request):
+    students = Student.objects.select_related('address').all()
+    return render(request, 'bookmodule/lab11_t1_list.html', {'students': students})
+
+
+def lab11_t1_add(request):
+    if request.method == 'POST':
+        form = StudentForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('lab11_t1_list')
+    else:
+        form = StudentForm()
+    return render(request, 'bookmodule/lab11_form.html', {
+        'form': form,
+        'page_title': 'Add Student (Single Address)',
+        'cancel_url': 'lab11_t1_list',
+    })
+
+
+def lab11_t1_edit(request, id):
+    student = get_object_or_404(Student, id=id)
+    if request.method == 'POST':
+        form = StudentForm(request.POST, instance=student)
+        if form.is_valid():
+            form.save()
+            return redirect('lab11_t1_list')
+    else:
+        form = StudentForm(instance=student)
+    return render(request, 'bookmodule/lab11_form.html', {
+        'form': form,
+        'page_title': f'Edit Student: {student.name}',
+        'cancel_url': 'lab11_t1_list',
+    })
+
+
+def lab11_t1_delete(request, id):
+    student = get_object_or_404(Student, id=id)
+    student.delete()
+    return redirect('lab11_t1_list')
+
+
+# ================= Task 2: Student2 + Multiple Addresses (ManyToMany) =================
+def lab11_t2_list(request):
+    students = Student2.objects.prefetch_related('addresses').all()
+    return render(request, 'bookmodule/lab11_t2_list.html', {'students': students})
+
+
+def lab11_t2_add(request):
+    if request.method == 'POST':
+        form = Student2Form(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('lab11_t2_list')
+    else:
+        form = Student2Form()
+    return render(request, 'bookmodule/lab11_form.html', {
+        'form': form,
+        'page_title': 'Add Student (Multiple Addresses)',
+        'cancel_url': 'lab11_t2_list',
+    })
+
+
+def lab11_t2_edit(request, id):
+    student = get_object_or_404(Student2, id=id)
+    if request.method == 'POST':
+        form = Student2Form(request.POST, instance=student)
+        if form.is_valid():
+            form.save()
+            return redirect('lab11_t2_list')
+    else:
+        form = Student2Form(instance=student)
+    return render(request, 'bookmodule/lab11_form.html', {
+        'form': form,
+        'page_title': f'Edit Student: {student.name}',
+        'cancel_url': 'lab11_t2_list',
+    })
+
+
+def lab11_t2_delete(request, id):
+    student = get_object_or_404(Student2, id=id)
+    student.delete()
+    return redirect('lab11_t2_list')
+
+
+# ================= Task 3: Model & Form with Image Upload =================
+def lab11_t3_covers(request):
+    if request.method == 'POST':
+        form = BookCoverForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            return redirect('lab11_t3_covers')
+    else:
+        form = BookCoverForm()
+
+    covers = BookCover.objects.order_by('-uploaded_at')
+    return render(request, 'bookmodule/lab11_t3_covers.html', {
+        'form': form,
+        'covers': covers,
+    })
